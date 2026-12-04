@@ -121,8 +121,6 @@ server-side
 
 - Promise based HTTP client - [axios](https://github.com/mzabriskie/axios)@0.27.2
 - Optimized bcrypt in plain JavaScript with zero dependencies - [bcryptjs](https://www.npmjs.com/package/bcryptjs)@2.4.3
-- Cloudinary NPM for node.js integration - [cloudinary](https://github.com/cloudinary/cloudinary_npm)@1.30.1
-- Effortlessly optimize and transform your cloud's assets - [cloudinary-react](https://www.npmjs.com/package/cloudinary-react)@1.8.1
 - Environment configuration - [dotenv](https://www.npmjs.com/package/dotenv)@16.0.1
 - Web framework for Node.js - [express](http://expressjs.com/)@4.18.1
 - JWT authentication middleware - [express-jwt](https://www.npmjs.com/package/express-jwt)@7.7.5
