@@ -13,10 +13,12 @@ Set up and run the dating-apes local dev environment.
    - `CLOUDINARY_NAME`
    - `CLOUDINARY_API_KEY`
    - `CLOUDINARY_API_SECRET`
+   - `CLOUDINARY_FOLDER`
    - `PORT` — set this to `5005` (see note below). Without it, the backend
      falls back to `5006`, which does NOT match the client proxy.
 
    If `.env` is missing, or any key above isn't present, stop and tell the user which keys are missing — don't guess values or print existing secret values.
+
 4. Start both servers together from the repo root:
    ```bash
    npm run dev

@@ -31,6 +31,7 @@ Since dating apps become one of the mainstream tools for connecting human being,
   CLOUDINARY_NAME
   CLOUDINARY_API_KEY
   CLOUDINARY_API_SECRET
+  CLOUDINARY_FOLDER
   ```
 
 ## File Structure
