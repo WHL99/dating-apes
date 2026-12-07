@@ -1,35 +1,34 @@
-import { useState, useContext } from 'react';
-import axios from 'axios';
-import { Link, useNavigate } from 'react-router-dom';
-import { AuthContext } from '../context/auth.context';
-import Navbar from '../components/Navbar';
-import TextInputField from '../components/forms/TextInputField';
+import { useState, useContext } from 'react'
+import axios from 'axios'
+import { Link, useNavigate } from 'react-router-dom'
+import { AuthContext } from '../context/auth.context'
+import Navbar from '../components/Navbar'
+import TextInputField from '../components/forms/TextInputField'
 
 function LoginPage(props) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [errorMessage, setErrorMessage] = useState(undefined);
-  const navigate = useNavigate();
-  const { storeToken, verifyStoredToken } = useContext(AuthContext);
-  const handleEmail = (e) => setEmail(e.target.value);
-  const handlePassword = (e) => setPassword(e.target.value);
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [errorMessage, setErrorMessage] = useState(undefined)
+  const navigate = useNavigate()
+  const { verifyStoredToken } = useContext(AuthContext)
+  const handleEmail = (e) => setEmail(e.target.value)
+  const handlePassword = (e) => setPassword(e.target.value)
   const handleLoginSubmit = (e) => {
-    e.preventDefault();
-    const requestBody = { email, password };
+    e.preventDefault()
+    const requestBody = { email, password }
 
     axios
       .post(`/auth/login`, requestBody)
-      .then((response) => {
-        storeToken(response.data.authToken);
+      .then(() => {
         verifyStoredToken().then(() => {
-          navigate('/users');
-        });
+          navigate('/users')
+        })
       })
       .catch((error) => {
-        const errorDescription = error.response.data.message;
-        setErrorMessage(errorDescription);
-      });
-  };
+        const errorDescription = error.response.data.message
+        setErrorMessage(errorDescription)
+      })
+  }
 
   return (
     <div style={{ fontFamily: 'Quicksand' }}>
@@ -50,7 +49,7 @@ function LoginPage(props) {
         <Link to={'/signup'}> SIGN UP</Link>
       </div>
     </div>
-  );
+  )
 }
 
-export default LoginPage;
+export default LoginPage

@@ -1,55 +1,42 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { useState, useEffect } from 'react'
+import axios from 'axios'
 
-const AuthContext = React.createContext();
+const AuthContext = React.createContext()
 
 function AuthProviderWrapper(props) {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [user, setUser] = useState(null);
-  const storeToken = (token) => {
-    localStorage.setItem('authToken', token);
-  };
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+  const [user, setUser] = useState(null)
 
   const verifyStoredToken = async () => {
     try {
-      const storedToken = localStorage.getItem('authToken');
-      if (storedToken) {
-        const response = await axios.get(`/auth/verify`, { headers: { Authorization: `Bearer ${storedToken}` } });
-        const user = response.data;
-        setUser(user);
-        setIsLoggedIn(true);
-      }
-      else {
-        setUser(null);
-        setIsLoggedIn(false);
-      }
+      const response = await axios.get(`/auth/verify`)
+      setUser(response.data)
+      setIsLoggedIn(true)
     } catch (error) {
-      console.error(error);
-      setUser(null);
-      setIsLoggedIn(false);
+      setUser(null)
+      setIsLoggedIn(false)
     } finally {
-      setIsLoading(false);
+      setIsLoading(false)
     }
-  };
+  }
 
-
-  const removeToken = () => {
-    localStorage.removeItem('authToken');
-  };
-
-  const logOutUser = () => {
-    removeToken();
-    verifyStoredToken();
-  };
+  const logOutUser = async () => {
+    try {
+      await axios.post(`/auth/logout`)
+    } catch (err) {
+      console.error(err)
+    } finally {
+      setUser(null)
+      setIsLoggedIn(false)
+    }
+  }
 
   useEffect(() => {
-    verifyStoredToken();
-  }, []);
+    verifyStoredToken()
+  }, [])
 
-  return (
-    <AuthContext.Provider value={{ isLoggedIn, isLoading, user, storeToken, verifyStoredToken, logOutUser }}>{props.children}</AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ isLoggedIn, isLoading, user, verifyStoredToken, logOutUser }}>{props.children}</AuthContext.Provider>
 }
 
-export { AuthProviderWrapper, AuthContext };
+export { AuthProviderWrapper, AuthContext }
