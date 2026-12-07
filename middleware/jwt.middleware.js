@@ -1,23 +1,24 @@
-const { expressjwt: jwt } = require('express-jwt');
+const { expressjwt: jwt } = require('express-jwt')
 
-const isAuthenticated = jwt({
-    secret: process.env.TOKEN_SECRET,
-    algorithms: ['HS256'],
-    requestProperty: 'payload',
-    getToken: getTokenFromHeaders
-});
+const AUTH_COOKIE_NAME = 'authToken'
+const TOKEN_MAX_AGE_MS = 6 * 60 * 60 * 1000
 
-
-function getTokenFromHeaders(req) {
-
-    if (req.headers.authorization && req.headers.authorization.split(" ")[0] === "Bearer") {
-
-        const token = req.headers.authorization.split(' ')[1];
-        return token;
-    }
-
-    return null;
+const authCookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax',
+  path: '/',
 }
 
+const isAuthenticated = jwt({
+  secret: process.env.TOKEN_SECRET,
+  algorithms: ['HS256'],
+  requestProperty: 'payload',
+  getToken: getTokenFromCookies,
+})
 
-module.exports = { isAuthenticated }
+function getTokenFromCookies(req) {
+  return req.cookies?.[AUTH_COOKIE_NAME] || null
+}
+
+module.exports = { isAuthenticated, AUTH_COOKIE_NAME, TOKEN_MAX_AGE_MS, authCookieOptions }

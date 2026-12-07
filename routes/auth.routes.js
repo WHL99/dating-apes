@@ -3,7 +3,7 @@ const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 const User = require('../models/User.model')
 const router = express.Router()
-const { isAuthenticated } = require('../middleware/jwt.middleware.js')
+const { isAuthenticated, AUTH_COOKIE_NAME, TOKEN_MAX_AGE_MS, authCookieOptions } = require('../middleware/jwt.middleware.js')
 const saltRounds = 10
 const upload = require('../middleware/upload.middleware.js')
 const { uploadToCloudinary, deleteFromCloudinary } = require('../config/cloudinary.js')
@@ -67,7 +67,8 @@ router.post('/login', (req, res, next) => {
         const { _id, email } = foundUser
         const payload = { _id, email }
         const authToken = jwt.sign(payload, process.env.TOKEN_SECRET, { algorithm: 'HS256', expiresIn: '6h' })
-        res.status(200).json({ authToken: authToken })
+        res.cookie(AUTH_COOKIE_NAME, authToken, { ...authCookieOptions, maxAge: TOKEN_MAX_AGE_MS })
+        res.status(200).json({ user: payload })
       } else {
         res.status(401).json({ message: 'Unable to authenticate the user' })
       }
@@ -77,6 +78,11 @@ router.post('/login', (req, res, next) => {
 
 router.get('/verify', isAuthenticated, (req, res, next) => {
   res.status(200).json(req.payload)
+})
+
+router.post('/logout', (req, res) => {
+  res.clearCookie(AUTH_COOKIE_NAME, authCookieOptions)
+  res.status(204).end()
 })
 
 module.exports = router

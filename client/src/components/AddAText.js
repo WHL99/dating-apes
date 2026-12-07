@@ -1,23 +1,22 @@
-import { useContext, useState } from 'react';
-import axios from 'axios';
-import { AuthContext } from '../context/auth.context';
-import React from 'react';
+import { useContext, useState } from 'react'
+import axios from 'axios'
+import { AuthContext } from '../context/auth.context'
+import React from 'react'
 
 function AddAText(props) {
-  const { user } = useContext(AuthContext);
-  const [aText, setAText] = useState('');
+  const { user } = useContext(AuthContext)
+  const [aText, setAText] = useState('')
   const handleSubmit = (e) => {
-    e.preventDefault();
-    const requestBody = { aText, userRecieve: props.userId, userSend: user._id };
-    const storedToken = localStorage.getItem('authToken');
+    e.preventDefault()
+    const requestBody = { aText, userRecieve: props.userId, userSend: user._id }
     axios
-      .post(`/api/messages`, requestBody, { headers: { Authorization: `Bearer ${storedToken}` } })
+      .post('/api/messages', requestBody)
       .then((response) => {
-        setAText('');
-        props.refreshUser();
+        setAText('')
+        props.refreshUser()
       })
-      .catch((error) => console.log(error));
-  };
+      .catch((error) => console.log(error))
+  }
 
   return (
     <div>
@@ -28,7 +27,7 @@ function AddAText(props) {
         </button>
       </form>
     </div>
-  );
+  )
 }
 
-export default AddAText;
+export default AddAText
